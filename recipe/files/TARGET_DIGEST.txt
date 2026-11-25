@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:f23435b6069babe28c33610b18a06ed38f4c7193883e57d56a5ad59fbcd7dfa5
+config_digest=sha256:3f9d86030aebd48bb596130cdd2064bb8d075aeb1d8cb4ffafc69cb564833918
+tag=readystack/docker:29.10.0-CE-ubuntu24.04-r1
+probe_port=2376
+probe_path=/
+probe_timeout=180
+probe_exec=docker info --format '{{.ServerVersion}}' >/dev/null
+verify_privileged=1

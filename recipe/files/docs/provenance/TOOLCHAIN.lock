@@ -1,0 +1,227 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "2.8.4ubuntu0.1",
+      "package": "apt",
+      "reason": "CVE-2026-109518 (high): apt 2.8.3 -> 2.8.4ubuntu0.1, found in the live 29.9.2-CE-ubuntu24.04-r3 by the CVE tick of 2026-11-07T01:50Z (grype database 2026-11-06T06:21Z)"
+    },
+    {
+      "min_version": "2.8.4ubuntu0.1",
+      "package": "libapt-pkg6.0t64",
+      "reason": "CVE-2026-109518 (high): libapt-pkg6.0t64 2.8.3 -> 2.8.4ubuntu0.1 (the library of the same apt source package), found with apt by the CVE tick of 2026-11-07T01:50Z"
+    },
+    {
+      "min_version": "10.42-4ubuntu2.2",
+      "package": "libpcre2-8-0",
+      "reason": "UBUNTU-CVE-2026-103111, UBUNTU-CVE-2026-86145, UBUNTU-CVE-2026-89156, UBUNTU-CVE-2026-89157, UBUNTU-CVE-2026-89158, UBUNTU-CVE-2026-89160, UBUNTU-CVE-2026-89161 (medium): libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2, found by our daily scan of 29.9.2-CE-ubuntu24.04-r3 on 2026-11-06"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.12",
+      "package": "libc6",
+      "reason": "USN-9065-1 (UBUNTU-CVE-2026-84243, high): libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12, published 2026-11-13, found by the CVE tick of 2026-11-13T11:20Z on 29.9.3-CE-ubuntu24.04-r2. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    }
+  ],
+  "binaries_from_component_images": [],
+  "binaries_from_source": [
+    {
+      "main_pkg": "./cmd/dockerd",
+      "name": "dockerd",
+      "out": "/usr/local/bin/dockerd"
+    },
+    {
+      "main_pkg": "./cmd/docker-proxy",
+      "name": "docker-proxy",
+      "out": "/usr/local/bin/docker-proxy"
+    },
+    {
+      "main_pkg": "./cmd/docker",
+      "name": "docker",
+      "out": "/usr/local/bin/docker",
+      "ref": "v29.10.0",
+      "repo": "https://github.com/docker/cli"
+    },
+    {
+      "also": [
+        "ctr",
+        "containerd-shim-runc-v2"
+      ],
+      "main_pkg": "./cmd/containerd",
+      "name": "containerd",
+      "out": "/usr/local/bin/containerd",
+      "ref": "v2.4.2",
+      "repo": "https://github.com/containerd/containerd"
+    },
+    {
+      "cgo": 1,
+      "main_pkg": ".",
+      "name": "runc",
+      "out": "/usr/local/bin/runc",
+      "ref": "v1.5.3",
+      "repo": "https://github.com/opencontainers/runc"
+    },
+    {
+      "main_pkg": "./cmd/rootlesskit",
+      "name": "rootlesskit",
+      "out": "/usr/local/bin/rootlesskit",
+      "ref": "v3.3.0",
+      "repo": "https://github.com/rootless-containers/rootlesskit"
+    }
+  ],
+  "build_method": "source-rebuild-go",
+  "chain_id": 1102,
+  "dep_bumps": [
+    {
+      "module": "golang.org/x/crypto",
+      "to": "v0.56.0",
+      "why": "fleet floor (go-floors.sh); raise-only in every tree"
+    },
+    {
+      "module": "golang.org/x/net",
+      "to": "v0.62.0",
+      "why": "CVE-2026-78661 / GO-2026-6860 (HIGH, published 2026-10-27; GO-2026-6866, medium, the same fix): golang.org/x/net below 0.62.0 is in the vulnerable range. Found by our daily scan of 29.9.2-CE-ubuntu24.04-r3 on 2026-11-06 (8 fixable High: this floor's previous value in containerd, ctr, containerd-shim-runc-v2, docker, runc and rootlesskit; moby 29.9.2's own pin in dockerd and docker-proxy); fixed in 0.62.0, the version moby docker-v29.9.3 requires."
+    },
+    {
+      "module": "google.golang.org/grpc",
+      "to": "v1.83.2",
+      "why": "GHSA of 2026-09-25 (grpc < 1.83.1); fleet floor"
+    },
+    {
+      "module": "github.com/klauspost/compress",
+      "to": "v1.20.3",
+      "why": "CVE-2026-116591 / GO-2026-6865 (GHSA-fpmh-frq8-7rj8, HIGH, published 2026-11-05: a panic on two-block zstd frames): github.com/klauspost/compress below 1.20.2 is in the vulnerable range (the CVE tick of 2026-11-07T01:50Z, grype database 2026-11-06T06:21Z, found it in the live 29.9.2 r3's containerd, ctr, docker and dockerd). Floored at v1.20.3, the newest release and the version prometheus v3.16.0 ships for the same CVE; containerd v2.4.2 requires a lower version and moby and docker/cli 29.9.3 require v1.20.2 (v1.20.2 is the fix's backport tag, v1.20.3 the main line, which also carries the fix)."
+    },
+    {
+      "module": "github.com/go-jose/go-jose/v4",
+      "to": "v4.1.6",
+      "why": "CVE-2026-116587 / GHSA-mgcc-cww5-fp2q (high, published 2026-10-27: a denial of service when parsing JWKs that contain RSA keys), fixed in github.com/go-jose/go-jose/v4 v4.1.6; written into go-floors.sh by scripts/cve-floor.py in the 2026-10-27 CVE wave (containerd v2.4.2 has it lower; docker/cli 29.9.3 requires v4.1.7 itself)."
+    },
+    {
+      "module": "github.com/moby/sys/user",
+      "to": "v0.4.1",
+      "why": "GHSA-mjcv-p78q-w5fw (medium: a denial of service by unbounded parsing of the user and group database files), fixed in github.com/moby/sys/user v0.4.1; found by our daily scan of 29.9.2-CE-ubuntu24.04-r3 on 2026-11-06 in runc v1.5.2, whose go.mod has it lower (moby, docker/cli and containerd already require v0.4.1)."
+    }
+  ],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+      "ref": "golang:1.27.4-bookworm",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+      "ref": "golang:1.27.4-bookworm",
+      "role": "offline_builder"
+    },
+    {
+      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_base": {
+    "hand_kit": true,
+    "kind": "chisel",
+    "provides": [
+      "awk",
+      "mawk",
+      "xargs",
+      "find",
+      "openssl",
+      "ip",
+      "iptables",
+      "ip6tables",
+      "newuidmap",
+      "newgidmap",
+      "ps",
+      "xz",
+      "nsenter",
+      "tini-static",
+      "slirp4netns",
+      "cp",
+      "id",
+      "mkdir",
+      "ls",
+      "chmod",
+      "cat",
+      "docker",
+      "dockerd",
+      "docker-init",
+      "rootlesskit",
+      "runc",
+      "containerd",
+      "dockerd-entrypoint.sh"
+    ],
+    "shell": true,
+    "slice_defs": [
+      "tini",
+      "libslirp0",
+      "slirp4netns"
+    ],
+    "slices": [
+      "coreutils_bins",
+      "coreutils_printf",
+      "mawk_bins",
+      "findutils_bins",
+      "openssl_bins",
+      "openssl_config",
+      "iproute2_bins",
+      "iptables_bins",
+      "iptables_links",
+      "uidmap_bins",
+      "libseccomp2_libs",
+      "procps_bins",
+      "xz-utils_bins",
+      "util-linux_namespace",
+      "tini_bins",
+      "slirp4netns_bins"
+    ],
+    "tools": [
+      "grep",
+      "sed",
+      "tar"
+    ]
+  },
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "docker",
+  "source": {
+    "builder_image": "golang:1.27.4-bookworm",
+    "commit": "06db1734267bf7770914b417bff6556d835bf8cc",
+    "commit_epoch": 1794576719,
+    "components": [
+      {
+        "commit": "fdd4b8e5da335e1d0d83d29af5045f57280cd694",
+        "name": "cli",
+        "ref": "v29.10.0",
+        "repo": "https://github.com/docker/cli"
+      },
+      {
+        "commit": "b7a25261e029d68978bbf290df0a62fc819b3c51",
+        "name": "containerd",
+        "ref": "v2.4.2",
+        "repo": "https://github.com/containerd/containerd"
+      },
+      {
+        "commit": "46365c62967c76a765a5e347f48f0c7b3b571fe9",
+        "name": "runc",
+        "ref": "v1.5.3",
+        "repo": "https://github.com/opencontainers/runc"
+      },
+      {
+        "commit": "888c3189e9cdf34dcdb19011e1c7c34eb94b5393",
+        "name": "rootlesskit",
+        "ref": "v3.3.0",
+        "repo": "https://github.com/rootless-containers/rootlesskit"
+      }
+    ],
+    "go_module_root": "github.com/moby/moby/v2",
+    "go_version_required": "1.26.8",
+    "ref": "docker-v29.10.0",
+    "repo": "https://github.com/moby/moby",
+    "source_date_epoch": 1794885571,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release 29.10.0-CE-ubuntu24.04-r1 was cut (2026-11-17T03:19:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 06db1734267b, dated 2026-11-13T13:31:59Z (source.commit_epoch)."
+  },
+  "version": "29.10.0"
+}

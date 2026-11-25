@@ -1,0 +1,21 @@
+# ReadyStack slice definition: chisel-releases (ubuntu-24.04) has no slice for libslirp0, the user-mode TCP/IP stack
+# slirp4netns links (rootless docker's network). Cut from Ubuntu's own libslirp0 .deb, as every canonical slice is; the
+# format and the paths follow chisel-releases' own library slices. Needs glib's core library (libglib-2.0.so.0).
+# Contents used of libslirp0 4.7.0-1ubuntu3.1 (noble): /usr/lib/x86_64-linux-gnu/libslirp.so.0.4.0, its libslirp.so.0
+# link, /usr/share/doc/libslirp0/copyright.
+package: libslirp0
+
+essential:
+  - libslirp0_copyright
+
+slices:
+  libs:
+    essential:
+      - libc6_libs
+      - libglib2.0-0t64_core
+    contents:
+      /usr/lib/*-linux-*/libslirp.so.0*:
+
+  copyright:
+    contents:
+      /usr/share/doc/libslirp0/copyright:

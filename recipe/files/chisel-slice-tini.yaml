@@ -1,0 +1,17 @@
+# ReadyStack slice definition: chisel-releases (ubuntu-24.04) has no slice for tini, whose static build tini-static the
+# docker image runs as docker-init (dockerd's `--init`, and PID 1 of the rootless namespace). Cut from Ubuntu's own tini
+# .deb, as every canonical slice is; the format follows chisel-releases' own slices. tini-static is statically linked: no
+# library. Contents used of tini 0.19.0-1 (noble universe): /usr/bin/tini-static, /usr/share/doc/tini/copyright.
+package: tini
+
+essential:
+  - tini_copyright
+
+slices:
+  bins:
+    contents:
+      /usr/bin/tini-static:
+
+  copyright:
+    contents:
+      /usr/share/doc/tini/copyright:

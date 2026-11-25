@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "docker",
+  "repo": "https://github.com/moby/moby",
+  "ref": "docker-v29.10.0",
+  "commit": "06db1734267bf7770914b417bff6556d835bf8cc",
+  "tree_listing_sha256": "ee7a64794454db787b9169ee5303b4b1e9370b6a18c72c43d34c71d118475215",
+  "file_count": 13481
+}

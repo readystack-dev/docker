@@ -1,0 +1,23 @@
+# ReadyStack slice definition: chisel-releases (ubuntu-24.04) has no slice for slirp4netns, the network driver rootlesskit
+# starts for rootless docker (DOCKERD_ROOTLESS_ROOTLESSKIT_NET's default). Cut from Ubuntu's own slirp4netns .deb, as
+# every canonical slice is. Its libraries (ldd, measured 2026-11-08): libglib-2.0.so.0, libslirp.so.0, libseccomp.so.2
+# and libc. Contents used of slirp4netns 1.2.1-1build2 (noble universe): /usr/bin/slirp4netns,
+# /usr/share/doc/slirp4netns/copyright.
+package: slirp4netns
+
+essential:
+  - slirp4netns_copyright
+
+slices:
+  bins:
+    essential:
+      - libc6_libs
+      - libglib2.0-0t64_core
+      - libseccomp2_libs
+      - libslirp0_libs
+    contents:
+      /usr/bin/slirp4netns:
+
+  copyright:
+    contents:
+      /usr/share/doc/slirp4netns/copyright:
