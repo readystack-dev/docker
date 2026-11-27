@@ -37,7 +37,7 @@
       "main_pkg": "./cmd/docker",
       "name": "docker",
       "out": "/usr/local/bin/docker",
-      "ref": "v29.10.0",
+      "ref": "v29.10.1",
       "repo": "https://github.com/docker/cli"
     },
     {
@@ -68,7 +68,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1102,
+  "chain_id": 1261,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -97,8 +97,8 @@
     },
     {
       "module": "github.com/moby/sys/user",
-      "to": "v0.4.1",
-      "why": "GHSA-mjcv-p78q-w5fw (medium: a denial of service by unbounded parsing of the user and group database files), fixed in github.com/moby/sys/user v0.4.1; found by our daily scan of 29.9.2-CE-ubuntu24.04-r3 on 2026-11-06 in runc v1.5.2, whose go.mod has it lower (moby, docker/cli and containerd already require v0.4.1)."
+      "to": "v0.5.1",
+      "why": "GHSA-ffh6-8jcg-cjmw / CVE-2026-135844 (medium, published 2026-11-24: an incomplete mitigation of unbounded passwd/group file reads, the issue GHSA-mjcv-p78q-w5fw's v0.4.1 fix addressed): github.com/moby/sys/user v0.5.0 and below are affected, fixed in v0.5.1; Docker Engine 29.10.1's release notes list it. moby docker-v29.10.1 and docker/cli v29.10.1 require v0.5.1 themselves; runc v1.5.3 (v0.4.0) and containerd v2.4.2 (v0.4.1) require less, and upstream's own 29.10.1 static bundle ships runc with v0.4.0 and containerd/ctr with v0.4.1. Raised raise-only by go-floors.sh; v0.4.1..v0.5.1 keeps the package's exported API (functions, types, struct fields and error values compared 2026-11-25), so runc and containerd build against it unchanged. Previous value v0.4.1: GHSA-mjcv-p78q-w5fw (medium), found by our daily scan of 29.9.2-CE-ubuntu24.04-r3 on 2026-11-06 in runc v1.5.2."
     }
   ],
   "expected_residuals": [],
@@ -114,7 +114,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -187,13 +187,13 @@
   "slug": "docker",
   "source": {
     "builder_image": "golang:1.27.4-bookworm",
-    "commit": "06db1734267bf7770914b417bff6556d835bf8cc",
-    "commit_epoch": 1794576719,
+    "commit": "54cd494d0b39abfc7a958fcc876f706271f8b909",
+    "commit_epoch": 1795543385,
     "components": [
       {
-        "commit": "fdd4b8e5da335e1d0d83d29af5045f57280cd694",
+        "commit": "c48360f51c53d2029ab6721ad4d012f9e14df846",
         "name": "cli",
-        "ref": "v29.10.0",
+        "ref": "v29.10.1",
         "repo": "https://github.com/docker/cli"
       },
       {
@@ -217,11 +217,11 @@
     ],
     "go_module_root": "github.com/moby/moby/v2",
     "go_version_required": "1.26.8",
-    "ref": "docker-v29.10.0",
+    "ref": "docker-v29.10.1",
     "repo": "https://github.com/moby/moby",
-    "source_date_epoch": 1794885571,
+    "source_date_epoch": 1795615245,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 29.10.0-CE-ubuntu24.04-r1 was cut (2026-11-17T03:19:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 06db1734267b, dated 2026-11-13T13:31:59Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r1 was cut (2026-11-25T14:00:45Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
   },
-  "version": "29.10.0"
+  "version": "29.10.1"
 }

@@ -1,23 +1,23 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "docker",
-  "image": "readystack/docker:29.10.0-CE-ubuntu24.04-r1",
+  "image": "readystack/docker:29.10.1-CE-ubuntu24.04-r1",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/moby/moby",
-    "ref": "docker-v29.10.0",
-    "commit": "06db1734267bf7770914b417bff6556d835bf8cc",
+    "ref": "docker-v29.10.1",
+    "commit": "54cd494d0b39abfc7a958fcc876f706271f8b909",
     "go_module_root": "github.com/moby/moby/v2",
     "go_version_required": "1.26.8",
     "builder_image": "golang:1.27.4-bookworm",
-    "_license": "Apache-2.0 at every tag built (moby docker-v29.10.0, docker/cli v29.10.0, containerd v2.4.2, runc v1.5.3, rootlesskit v3.3.0); retarget.licence_block found no non-OSS licence in any of them (2026-10-22 at 29.9.2; moby docker-v29.10.0 re-checked by scripts/retarget.py 2026-11-17; docker/cli v29.9.3..v29.10.0 and moby docker-v29.9.3..docker-v29.10.0 do not change LICENSE or NOTICE, and runc v1.5.3's LICENSE is byte-identical to v1.5.2's, checked 2026-11-17).",
-    "_version_note": "29.10.0 is upstream's latest Docker Engine release (GitHub release docker-v29.10.0, published 2026-11-16T12:11:53Z; tag commit 06db1734267b of 2026-11-13; docker/cli v29.10.0, commit fdd4b8e, tagged the same day; docker-v29.10.0-rc.1 and rc.2 were pre-releases and not used). moby's go.mod at the tag still says go 1.26.8, but upstream builds 29.10.0 with Go 1.27.4 (moby's Dockerfile GO_VERSION 1.27.4, moby/moby#54176; every binary of the 29.10.0 static bundle reports go1.27.4), so the builder is golang:1.27.4-bookworm, the newest patch of Go 1.27. Of the bundled components only runc moved: moby's Dockerfile at docker-v29.10.0 pins RUNC_VERSION v1.5.3 (was v1.5.2), and CONTAINERD_VERSION v2.4.2, ROOTLESSKIT_VERSION v3.3.0 and TINI_VERSION v0.19.0 as at 29.9.3; the bundle's binaries report exactly these (read 2026-11-17). The same Dockerfile pins BUILDX_VERSION 0.39.0 and COMPOSE_VERSION v5.7.1 for its development container only: the static bundle has neither, and this image ships neither plugin. Build changes upstream made at 29.10.0 and the kit follows: dockerd and docker-proxy gain the grpcnotrace build tag (hack/make.sh), rootlesskit is built with -tags urfave_cli_no_docs (moby's Dockerfile).",
+    "_license": "Apache-2.0 at every tag built (moby docker-v29.10.1, docker/cli v29.10.1, containerd v2.4.2, runc v1.5.3, rootlesskit v3.3.0); retarget.licence_block found no non-OSS licence in any of them (2026-10-22 at 29.9.2; moby docker-v29.10.0 re-checked by scripts/retarget.py 2026-11-17 and docker-v29.10.1 on 2026-11-25, with licence_change finding the same licence as the pinned release; docker/cli v29.9.3..v29.10.1 and moby docker-v29.9.3..docker-v29.10.1 do not change LICENSE or NOTICE, checked 2026-11-17 up to 29.10.0 and 2026-11-25 up to 29.10.1; runc v1.5.3's LICENSE is byte-identical to v1.5.2's, checked 2026-11-17).",
+    "_version_note": "29.10.1 is upstream's latest Docker Engine release (GitHub release docker-v29.10.1, published 2026-11-24T21:49:50Z, not a pre-release; tag commit 54cd494d0b39 of 2026-11-24, on the docker-29.x branch whose merge base with docker-v29.10.0 is 06db1734267b, 29.10.0's own commit; docker/cli v29.10.1, commit c48360f, tagged the same day). moby's Dockerfile at docker-v29.10.1 is byte-identical to docker-v29.10.0's: GO_VERSION 1.27.4, CONTAINERD_VERSION v2.4.2, RUNC_VERSION v1.5.3, ROOTLESSKIT_VERSION v3.3.0, TINI_VERSION v0.19.0 (BUILDX_VERSION 0.39.0 and COMPOSE_VERSION v5.7.1 for its development container only: the static bundle has neither, and this image ships neither plugin), and hack/ is unchanged, so the build tags stay; go.mod still says go 1.26.8. Upstream's docker-29.10.1.tgz and docker-rootless-extras-29.10.1.tgz binaries (Go build info, read 2026-11-25) report dockerd/docker-proxy 29.10.1 54cd494, docker 29.10.1 c48360f, containerd v2.4.2 b7a25261, runc v1.5.3 46365c6 and rootlesskit v3.3.0 888c318, all go1.27.4. moby's go.mod moves buildkit v0.35.0 -> v0.35.1, moby/profiles/apparmor v0.3.0 -> v0.3.1 and moby/sys/user v0.5.0 -> v0.5.1; docker/cli's vendor.mod moves moby/sys/user v0.4.1 -> v0.5.1. Earlier, at 29.10.0 (2026-11-17): Go moved from 1.26 to 1.27.4 (moby/moby#54176), runc from v1.5.2 to v1.5.3, dockerd and docker-proxy gained the grpcnotrace build tag (hack/make.sh) and rootlesskit -tags urfave_cli_no_docs.",
     "components": [
       {
         "name": "cli",
         "repo": "https://github.com/docker/cli",
-        "ref": "v29.10.0",
-        "commit": "fdd4b8e5da335e1d0d83d29af5045f57280cd694"
+        "ref": "v29.10.1",
+        "commit": "c48360f51c53d2029ab6721ad4d012f9e14df846"
       },
       {
         "name": "containerd",
@@ -38,10 +38,10 @@
         "commit": "888c3189e9cdf34dcdb19011e1c7c34eb94b5393"
       }
     ],
-    "source_date_epoch": 1794885571,
-    "source_date_epoch_provenance": "the time release 29.10.0-CE-ubuntu24.04-r1 was cut (2026-11-17T03:19:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 06db1734267b, dated 2026-11-13T13:31:59Z (source.commit_epoch).",
+    "source_date_epoch": 1795615245,
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r1 was cut (2026-11-25T14:00:45Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch).",
     "source_date_epoch_basis": "release-cut",
-    "commit_epoch": 1794576719
+    "commit_epoch": 1795543385
   },
   "binaries_from_source": [
     {
@@ -57,7 +57,7 @@
     {
       "name": "docker",
       "repo": "https://github.com/docker/cli",
-      "ref": "v29.10.0",
+      "ref": "v29.10.1",
       "main_pkg": "./cmd/docker",
       "out": "/usr/local/bin/docker"
     },

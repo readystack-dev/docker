@@ -15,7 +15,7 @@ golang.org/x/net v0.62.0
 google.golang.org/grpc v1.83.2
 github.com/klauspost/compress v1.20.3
 github.com/go-jose/go-jose/v4 v4.1.6
-github.com/moby/sys/user v0.4.1
+github.com/moby/sys/user v0.5.1
 '
 FLOORS="$FLOORS
 $(printf '%s\n' ${FLOORS_EXTRA:-} | tr '=' ' ')"

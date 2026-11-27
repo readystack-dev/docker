@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "docker",
   "repo": "https://github.com/moby/moby",
-  "ref": "docker-v29.10.0",
-  "commit": "06db1734267bf7770914b417bff6556d835bf8cc",
+  "ref": "docker-v29.10.1",
+  "commit": "54cd494d0b39abfc7a958fcc876f706271f8b909",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

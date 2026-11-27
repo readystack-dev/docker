@@ -1,16 +1,16 @@
 # =====================================================================
-# Docker Engine 29.10.0 (rootless Docker-in-Docker) VENDOR STAGE (online). Does ALL the network work and exports a
+# Docker Engine 29.10.1 (rootless Docker-in-Docker) VENDOR STAGE (online). Does ALL the network work and exports a
 # build-ready, fully vendored tree, so Dockerfile.offline.pinned builds every binary from source with --network=none on
 # one pinned Go toolchain.
 #
-# Upstream ships Docker Engine as prebuilt static binaries (download.docker.com docker-29.10.0.tgz + docker-rootless-
-# extras-29.10.0.tgz), and docker-library's docker:29-dind-rootless image copies them onto Alpine. Here every one of those
-# Go programs is cloned at the tag the 29.10.0 bundle was built from (moby's Dockerfile pins CONTAINERD_VERSION v2.4.2,
+# Upstream ships Docker Engine as prebuilt static binaries (download.docker.com docker-29.10.1.tgz + docker-rootless-
+# extras-29.10.1.tgz), and docker-library's docker:29-dind-rootless image copies them onto Alpine. Here every one of those
+# Go programs is cloned at the tag the 29.10.1 bundle was built from (moby's Dockerfile pins CONTAINERD_VERSION v2.4.2,
 # RUNC_VERSION v1.5.3, ROOTLESSKIT_VERSION v3.3.0 and GO_VERSION 1.27.4; the bundle's own binaries report those versions),
 # its commit asserted, the CVE floors of go-floors.sh applied raise-only, and its module tree vendored:
-#   docker-src      moby/moby docker-v29.10.0       -> /usr/local/bin/dockerd, docker-proxy (the product tree: assemble_kit
+#   docker-src      moby/moby docker-v29.10.1       -> /usr/local/bin/dockerd, docker-proxy (the product tree: assemble_kit
 #                   requires vendored/<slug>-src)
-#   cli-src         docker/cli v29.10.0             -> /usr/local/bin/docker
+#   cli-src         docker/cli v29.10.1             -> /usr/local/bin/docker
 #   containerd-src  containerd/containerd v2.4.2    -> /usr/local/bin/containerd, ctr, containerd-shim-runc-v2
 #   runc-src        opencontainers/runc v1.5.3      -> /usr/local/bin/runc (seccomp, cgo)
 #   rootlesskit-src rootless-containers/rootlesskit v3.3.0 -> /usr/local/bin/rootlesskit (the rootless user namespace)
@@ -33,14 +33,14 @@ RUN printf '%s\n' '#!/bin/sh' 'set -eu' \
       > /usr/local/bin/clone && chmod 0755 /usr/local/bin/clone
 
 FROM gosrc AS mobyvendor
-RUN git clone -q --depth 1 --branch docker-v29.10.0 https://github.com/moby/moby.git /src && \
-    test "$(git -C /src rev-parse HEAD)" = 06db1734267bf7770914b417bff6556d835bf8cc && go-floors /src && rm -rf /src/.git
+RUN git clone -q --depth 1 --branch docker-v29.10.1 https://github.com/moby/moby.git /src && \
+    test "$(git -C /src rev-parse HEAD)" = 54cd494d0b39abfc7a958fcc876f706271f8b909 && go-floors /src && rm -rf /src/.git
 
 # docker/cli has no go.mod: its module file is vendor.mod (+ vendor.sum), and upstream's scripts/with-go-mod.sh links
 # go.mod/go.sum to them for `go mod tidy && go mod vendor` (scripts/vendor update). The same here; the links are removed
 # again, the offline stage makes its own.
 FROM gosrc AS clivendor
-RUN clone docker/cli v29.10.0 fdd4b8e5da335e1d0d83d29af5045f57280cd694 /src && \
+RUN clone docker/cli v29.10.1 c48360f51c53d2029ab6721ad4d012f9e14df846 /src && \
     cd /src && ln -s vendor.mod go.mod && ln -s vendor.sum go.sum && go-floors /src && rm -f go.mod go.sum && rm -rf .git
 
 FROM gosrc AS containerdvendor
@@ -60,7 +60,7 @@ RUN apt-get update && apt-get -y --download-only --no-install-recommends install
 # --- the runtime rootfs: Canonical's chisel cuts the slices strategies/docker.json runtime_base names from Ubuntu's own
 # .debs (ReadyStack's slice definitions for tini, libslirp0 and slirp4netns, chisel-slice-*.yaml, among them) -----
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS chiselcut
+FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \
