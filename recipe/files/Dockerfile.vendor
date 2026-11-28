@@ -112,7 +112,7 @@ RUN atleast() { v=$(awk -F'\t' -v p="$1" '$1 == p {print $2}' /chisel/packages.t
       if [ -z "$v" ]; then echo "apt floor $1 $2: not in the cut"; return 0; fi; \
       dpkg --compare-versions "$v" ge "$2" || { echo "apt floor $1 $2 did not take: $v" >&2; return 1; }; \
       echo "apt floor $1 $2: $v"; } && \
-    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast libpcre2-8-0 10.42-4ubuntu2.2 && atleast libc6 2.39-0ubuntu8.12
+    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast libpcre2-8-0 10.42-4ubuntu2.2 && atleast libc6 2.39-0ubuntu8.12 && atleast libelf1t64 0.190-1.1ubuntu0.2 && atleast libgssapi-krb5-2 1.20.1-6ubuntu2.12 && atleast libk5crypto3 1.20.1-6ubuntu2.12 && atleast libkrb5-3 1.20.1-6ubuntu2.12 && atleast libkrb5support0 1.20.1-6ubuntu2.12
 
 FROM scratch AS export
 COPY --from=mobyvendor /src /docker-src

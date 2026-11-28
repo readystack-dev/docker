@@ -19,6 +19,31 @@
       "min_version": "2.39-0ubuntu8.12",
       "package": "libc6",
       "reason": "USN-9065-1 (UBUNTU-CVE-2026-84243, high): libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12, published 2026-11-13, found by the CVE tick of 2026-11-13T11:20Z on 29.9.3-CE-ubuntu24.04-r2. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "0.190-1.1ubuntu0.2",
+      "package": "libelf1t64",
+      "reason": "USN-9200-1: libelf1t64 0.190-1.1ubuntu0.1 -> 0.190-1.1ubuntu0.2. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.12",
+      "package": "libgssapi-krb5-2",
+      "reason": "USN-9202-1: libgssapi-krb5-2 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.12",
+      "package": "libk5crypto3",
+      "reason": "USN-9202-1: libk5crypto3 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.12",
+      "package": "libkrb5-3",
+      "reason": "USN-9202-1: libkrb5-3 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.12",
+      "package": "libkrb5support0",
+      "reason": "USN-9202-1: libkrb5support0 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "binaries_from_component_images": [],
@@ -68,7 +93,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1261,
+  "chain_id": 1281,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -219,9 +244,9 @@
     "go_version_required": "1.26.8",
     "ref": "docker-v29.10.1",
     "repo": "https://github.com/moby/moby",
-    "source_date_epoch": 1795615245,
+    "source_date_epoch": 1795670521,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r1 was cut (2026-11-25T14:00:45Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r2 was cut (2026-11-26T05:22:01Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
   },
   "version": "29.10.1"
 }
