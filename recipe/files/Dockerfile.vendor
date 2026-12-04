@@ -60,7 +60,7 @@ RUN apt-get update && apt-get -y --download-only --no-install-recommends install
 # --- the runtime rootfs: Canonical's chisel cuts the slices strategies/docker.json runtime_base names from Ubuntu's own
 # .debs (ReadyStack's slice definitions for tini, libslirp0 and slirp4netns, chisel-slice-*.yaml, among them) -----
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS chiselcut
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \
@@ -112,7 +112,7 @@ RUN atleast() { v=$(awk -F'\t' -v p="$1" '$1 == p {print $2}' /chisel/packages.t
       if [ -z "$v" ]; then echo "apt floor $1 $2: not in the cut"; return 0; fi; \
       dpkg --compare-versions "$v" ge "$2" || { echo "apt floor $1 $2 did not take: $v" >&2; return 1; }; \
       echo "apt floor $1 $2: $v"; } && \
-    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast libpcre2-8-0 10.42-4ubuntu2.2 && atleast libc6 2.39-0ubuntu8.12 && atleast libelf1t64 0.190-1.1ubuntu0.2 && atleast libgssapi-krb5-2 1.20.1-6ubuntu2.12 && atleast libk5crypto3 1.20.1-6ubuntu2.12 && atleast libkrb5-3 1.20.1-6ubuntu2.12 && atleast libkrb5support0 1.20.1-6ubuntu2.12
+    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast libpcre2-8-0 10.42-4ubuntu2.2 && atleast libc6 2.39-0ubuntu8.12 && atleast libelf1t64 0.190-1.1ubuntu0.2 && atleast libgssapi-krb5-2 1.20.1-6ubuntu2.12 && atleast libk5crypto3 1.20.1-6ubuntu2.12 && atleast libkrb5-3 1.20.1-6ubuntu2.12 && atleast libkrb5support0 1.20.1-6ubuntu2.12 && atleast libblkid1 2.39.3-9ubuntu6.7 && atleast libmount1 2.39.3-9ubuntu6.7 && atleast libsmartcols1 2.39.3-9ubuntu6.7 && atleast libssl3t64 3.0.13-0ubuntu3.18 && atleast openssl 3.0.13-0ubuntu3.18 && atleast util-linux 2.39.3-9ubuntu6.7
 
 FROM scratch AS export
 COPY --from=mobyvendor /src /docker-src

@@ -34,7 +34,7 @@ COPY vendored/docker-src/ .
 RUN go build -trimpath -tags "grpcnotrace netgo osusergo static_build nri_no_wasm" -ldflags "-w \
       -X 'github.com/moby/moby/v2/dockerversion.Version=29.10.1' \
       -X 'github.com/moby/moby/v2/dockerversion.GitCommit=54cd494' \
-      -X 'github.com/moby/moby/v2/dockerversion.BuildTime=2026-11-26T05:22:01Z' \
+      -X 'github.com/moby/moby/v2/dockerversion.BuildTime=2026-12-03T21:22:27Z' \
       -X 'github.com/moby/moby/v2/dockerversion.PlatformName=Docker Engine - Community' \
       -X 'github.com/moby/moby/v2/dockerversion.ProductName=docker' \
       -X 'github.com/moby/moby/v2/dockerversion.DefaultProductLicense=Community Engine'" \
@@ -93,8 +93,8 @@ RUN go build -trimpath -tags urfave_cli_no_docs -ldflags "-s -w" -o /out/rootles
 # docker-library's dind-rootless user: rootless, uid 1000, with subordinate ids 100000-165535 for the user namespace.
 # /run/user is world-writable (sticky) for XDG_RUNTIME_DIR; /certs holds the generated TLS material. awk is mawk, as the
 # alternatives symlink of a full image names it (chisel runs no maintainer script).
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795670521
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796332947
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'rootless:x:1000:1000::/home/rootless:/bin/sh\n' >> /rootfs/etc/passwd && \
     printf 'rootless:x:1000:\n' >> /rootfs/etc/group && \
@@ -130,7 +130,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795670521
+ARG SOURCE_DATE_EPOCH=1796332947
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     DOCKER_TLS_CERTDIR=/certs \
@@ -150,7 +150,12 @@ CMD []
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Docker"
 LABEL org.opencontainers.image.description="Docker Engine 29 and the Docker CLI, built from source, as a rootless Docker-in-Docker container: a disposable, isolated Docker host for CI pipelines and sandboxes, with the daemon running as a non-root user and its API protected by mutual TLS."
-LABEL org.opencontainers.image.source="https://github.com/moby/moby"
-LABEL org.opencontainers.image.version="29.10.1-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/docker"
+LABEL org.opencontainers.image.version="29.10.1-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.revision="54cd494d0b39abfc7a958fcc876f706271f8b909"
+LABEL readystack.upstream.source="https://github.com/moby/moby"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/docker"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/docker#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 # <<< readystack OCI labels

@@ -6,13 +6,13 @@
 
 # Docker: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/docker:29.10.1-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/docker:29.10.1-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [29.10.1-CE-ubuntu24.04-r2](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/docker:29.10.1-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/docker/tags), manifest digest `sha256:b76e9cc2d848491cfc5866e4354c7a2171ded59a23cd3acf988b510e34e15059`
+- Release: [29.10.1-CE-ubuntu24.04-r3](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/docker:29.10.1-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/docker/tags), manifest digest `sha256:8ea083c28e0cb160bf082c3521c20c7a7c01ae566cc1318ff8d250d7631a1a37`
 - Product page: https://readystack.dev/products/docker
 - Source and build recipe: https://readystack.dev/products/docker/recipe
-- Build trail: https://readystack.dev/products/docker/trail/29.10.1-CE-ubuntu24.04-r2
+- Build trail: https://readystack.dev/products/docker/trail/29.10.1-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=docker
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://docs.docker.com/engine/, ht
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-28 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 62 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`rootless`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-28; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/docker.
@@ -45,7 +45,7 @@ Docker is distributed under its upstream licence (Apache-2.0); the kit contains 
 
 ## Download
 
-From the [29.10.1-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r2): `ReadyStack-docker-29.10.1-CE-ubuntu24.04-r2.tar.gz` (525.0 MB), SHA-256 `559e585cba35012180738f1ecb59e018ddd6302829413ed17550022264bf0bf4`.
+From the [29.10.1-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r3): `ReadyStack-docker-29.10.1-CE-ubuntu24.04-r3.tar.gz` (525.0 MB), SHA-256 `bcb438dad8cd5425b1a6847bbfb9ae9057394f1b33c2a5352ec80e054b8b29ab`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-docker-29.10.1-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-docker-29.10.1-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-docker-29.10.1-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-docker-29.10.1-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-docker-29.10.1-CE-ubuntu24.04-r2.tar.gz
-cd 29.10.1-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-docker-29.10.1-CE-ubuntu24.04-r3.tar.gz
+cd 29.10.1-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-docker-29.10.1-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-docker-29.10.1-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

@@ -44,6 +44,36 @@
       "min_version": "1.20.1-6ubuntu2.12",
       "package": "libkrb5support0",
       "reason": "USN-9202-1: libkrb5support0 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "2.39.3-9ubuntu6.7",
+      "package": "libblkid1",
+      "reason": "USN-9444-1: libblkid1 2.39.3-9ubuntu6.6 -> 2.39.3-9ubuntu6.7. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "2.39.3-9ubuntu6.7",
+      "package": "libmount1",
+      "reason": "USN-9444-1: libmount1 2.39.3-9ubuntu6.6 -> 2.39.3-9ubuntu6.7. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "2.39.3-9ubuntu6.7",
+      "package": "libsmartcols1",
+      "reason": "USN-9444-1: libsmartcols1 2.39.3-9ubuntu6.6 -> 2.39.3-9ubuntu6.7. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.16 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.16 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "2.39.3-9ubuntu6.7",
+      "package": "util-linux",
+      "reason": "USN-9444-1: util-linux 2.39.3-9ubuntu6.6 -> 2.39.3-9ubuntu6.7. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "binaries_from_component_images": [],
@@ -93,7 +123,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1281,
+  "chain_id": 1424,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -139,7 +169,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -244,9 +274,9 @@
     "go_version_required": "1.26.8",
     "ref": "docker-v29.10.1",
     "repo": "https://github.com/moby/moby",
-    "source_date_epoch": 1795670521,
+    "source_date_epoch": 1796332947,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r2 was cut (2026-11-26T05:22:01Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r3 was cut (2026-12-03T21:22:27Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
   },
   "version": "29.10.1"
 }
