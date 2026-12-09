@@ -5,7 +5,7 @@
 #     --attest type=provenance,mode=max --attest type=sbom --push <git-context>
 # Pinned-public-base + vendored model: golang 1.27.4 + ubuntu 24.04 pinned BY DIGEST (BASE_IMAGE_DIGESTS.lock);
 # vendored/*-src are fully vendored Go trees (GOPROXY=off, -mod=vendor), every Go program in the image compiled here on
-# the one pinned Go (the toolchain upstream's 29.10.1 bundle reports: go1.27.4); vendored/chisel is the runtime rootfs
+# the one pinned Go (the toolchain upstream's 29.10.1 bundle reports: go1.27.5); vendored/chisel is the runtime rootfs
 # (FROM scratch: no apt, dpkg or bash in the image).
 # Dockerfile and Dockerfile.offline are byte copies of this file (the repo-wide convention).
 #
@@ -14,14 +14,14 @@
 # (as docker:dind-rootless does). The Docker API is the unix socket $XDG_RUNTIME_DIR/docker.sock and, with TLS
 # (DOCKER_TLS_CERTDIR=/certs, the default), tcp://0.0.0.0:2376 with client certificates.
 # =====================================================================
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS gobuild
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS gobuild
 # libseccomp-dev for runc (built with seccomp support, as upstream builds it), dpkg'd offline.
 RUN --mount=type=bind,source=vendored/builddebs,target=/tmp/builddebs dpkg -i /tmp/builddebs/*.deb
 ENV GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off CGO_ENABLED=0
 # Fail closed on a stale toolchain: `go version <binary>` reads the toolchain recorded in the binary. gocheck ends every
 # compile RUN and empties the Go build cache, so no stage's layer keeps it.
 RUN printf '%s\n' '#!/bin/sh' 'set -eu' 'for b in "$@"; do v=$(go version "$b" | awk "{print \$2}"); echo "$b: $v";' \
-      '[ "$(printf "%s\n%s\n" go1.27.4 "$v" | sort -V | head -n1)" = go1.27.4 ] || { echo "$b built with $v < go1.27.4" >&2; exit 1; }; done' \
+      '[ "$(printf "%s\n%s\n" go1.27.5 "$v" | sort -V | head -n1)" = go1.27.5 ] || { echo "$b built with $v < go1.27.5" >&2; exit 1; }; done' \
       'go clean -cache' > /usr/local/bin/gocheck && chmod 0755 /usr/local/bin/gocheck
 
 # dockerd + docker-proxy: moby's hack/make.sh binary-daemon / binary-proxy (DOCKER_STATIC=1: tags grpcnotrace netgo
@@ -34,7 +34,7 @@ COPY vendored/docker-src/ .
 RUN go build -trimpath -tags "grpcnotrace netgo osusergo static_build nri_no_wasm" -ldflags "-w \
       -X 'github.com/moby/moby/v2/dockerversion.Version=29.10.1' \
       -X 'github.com/moby/moby/v2/dockerversion.GitCommit=54cd494' \
-      -X 'github.com/moby/moby/v2/dockerversion.BuildTime=2026-12-03T21:22:27Z' \
+      -X 'github.com/moby/moby/v2/dockerversion.BuildTime=2026-12-09T05:23:49Z' \
       -X 'github.com/moby/moby/v2/dockerversion.PlatformName=Docker Engine - Community' \
       -X 'github.com/moby/moby/v2/dockerversion.ProductName=docker' \
       -X 'github.com/moby/moby/v2/dockerversion.DefaultProductLicense=Community Engine'" \
@@ -94,7 +94,7 @@ RUN go build -trimpath -tags urfave_cli_no_docs -ldflags "-s -w" -o /out/rootles
 # /run/user is world-writable (sticky) for XDG_RUNTIME_DIR; /certs holds the generated TLS material. awk is mawk, as the
 # alternatives symlink of a full image names it (chisel runs no maintainer script).
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796332947
+ARG SOURCE_DATE_EPOCH=1796793829
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'rootless:x:1000:1000::/home/rootless:/bin/sh\n' >> /rootfs/etc/passwd && \
     printf 'rootless:x:1000:\n' >> /rootfs/etc/group && \
@@ -130,7 +130,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796332947
+ARG SOURCE_DATE_EPOCH=1796793829
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     DOCKER_TLS_CERTDIR=/certs \
@@ -151,7 +151,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Docker"
 LABEL org.opencontainers.image.description="Docker Engine 29 and the Docker CLI, built from source, as a rootless Docker-in-Docker container: a disposable, isolated Docker host for CI pipelines and sandboxes, with the daemon running as a non-root user and its API protected by mutual TLS."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/docker"
-LABEL org.opencontainers.image.version="29.10.1-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="29.10.1-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.revision="54cd494d0b39abfc7a958fcc876f706271f8b909"
 LABEL readystack.upstream.source="https://github.com/moby/moby"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/docker"
