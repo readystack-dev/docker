@@ -74,6 +74,16 @@
       "min_version": "2.39.3-9ubuntu6.7",
       "package": "util-linux",
       "reason": "USN-9444-1: util-linux 2.39.3-9ubuntu6.6 -> 2.39.3-9ubuntu6.7. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "gcc-14-base",
+      "reason": "USN-9787-1: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libgcc-s1",
+      "reason": "USN-9787-1: libgcc-s1 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "binaries_from_component_images": [],
@@ -123,7 +133,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1527,
+  "chain_id": 1597,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -274,9 +284,9 @@
     "go_version_required": "1.26.8",
     "ref": "docker-v29.10.1",
     "repo": "https://github.com/moby/moby",
-    "source_date_epoch": 1796793829,
+    "source_date_epoch": 1797053115,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r4 was cut (2026-12-09T05:23:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r5 was cut (2026-12-12T05:25:15Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
   },
   "version": "29.10.1"
 }

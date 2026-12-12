@@ -1,15 +1,15 @@
-# Docker 29.10.1 — ReadyStack release `29.10.1-CE-ubuntu24.04-r4`
+# Docker 29.10.1 — ReadyStack release `29.10.1-CE-ubuntu24.04-r5`
 
-Generated 2026-12-09 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-12 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/docker:29.10.1-CE-ubuntu24.04-r4` (linux/amd64). Index digest `sha256:a250e01e880dfac528f3ade2ea0f85fc3def68874f57ca001eddbadbe9360370` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:b3a72163dc44e9bc08d137b6c48b7617882b6149aa1554a97ba062d64a76fedc` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/docker:29.10.1-CE-ubuntu24.04-r5` (linux/amd64). Index digest `sha256:667b59c75e687488e99098c7edcb2b71000e5361eaed5f8d8007d2c600f731a6` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:d597ed5e82179cff65aadbb7cf2c93704e9afcc715baaad260578a4241089cef` [`TARGET_DIGEST.txt`].
 - **Upstream:** Docker 29.10.1 built from source at `docker-v29.10.1` of https://github.com/moby/moby — upstream notes: https://github.com/moby/moby/releases/tag/docker-v29.10.1 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** none (`FROM scratch`): a chiselled Ubuntu 24.04 runtime, the files Canonical's chisel cut from Ubuntu's own packages (`vendored/chisel/slices.txt`, `vendored/chisel/packages.tsv`); runtime user `rootless`.
 - **Build:** `source-rebuild-go`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `29.10.1-CE-ubuntu24.04-r3`.
+- **Supersedes:** ReadyStack release `29.10.1-CE-ubuntu24.04-r4`.
 
 ## What changed in this release
 
@@ -21,20 +21,20 @@ Generated 2026-12-09 from this release's build records and strategy. Statements 
   - `github.com/klauspost/compress` raised from upstream's `v1.20.2` to at least `v1.20.3` (shipped: `v1.20.3`)
   - `github.com/go-jose/go-jose/v4` at least `v4.1.6` (shipped: `v4.1.6`)
   - `github.com/moby/sys/user` at least `v0.5.1`: not raised, upstream already pins `v0.5.1` (shipped: `v0.5.1`)
-- Docker 29.10.1 is unchanged from the release this supersedes (29.10.1-CE-ubuntu24.04-r3); this release rebuilds it. Changes: libc6 moves from 2.39-0ubuntu8.12 to 2.39-0ubuntu8.13 (UBUNTU-CVE-2026-136270). Settings, ports and data volumes are those of 29.10.1-CE-ubuntu24.04-r3: replace the container with this image on the same volumes.
+- Docker 29.10.1 is unchanged from the release this supersedes (29.10.1-CE-ubuntu24.04-r4); this release rebuilds it. Changes: gcc-14-base moves from 14.2.0-4ubuntu2~24.04.1 to 14.2.0-4ubuntu2~24.04.2 (USN-9787-1); libgcc-s1 moves from 14.2.0-4ubuntu2~24.04.1 to 14.2.0-4ubuntu2~24.04.2 (USN-9787-1). Settings, ports and data volumes are those of 29.10.1-CE-ubuntu24.04-r4: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-09)
+## Security status at release (measured 2026-12-12)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `rootless` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docker:29.10.1-CE-ubuntu24.04-r4` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docker:29.10.1-CE-ubuntu24.04-r5` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 - **Before exposing this service:** The container must run with --privileged (rootless Docker-in-Docker needs it, as docker:dind-rootless does): it can reach host devices and kernel interfaces. The daemon inside is rootless, so inner containers are not host root, but run only images and jobs you trust in it.
 - **Before exposing this service:** Whoever holds the client certificate in /certs/client controls this daemon completely. Share it only with the CI jobs that need it, and keep port 2376 on a private network.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:b3a72163dc44e9bc08d137b6c48b7617882b6149aa1554a97ba062d64a76fedc`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:d597ed5e82179cff65aadbb7cf2c93704e9afcc715baaad260578a4241089cef`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -42,15 +42,15 @@ Rebuilds offline from this archive to the identical image digest `sha256:b3a7216
 
 ## Known issues
 
-- **low** (ReadyStack package): Security report: Incomplete shipped version. [`RSD-docker-c23ec13cd7`] (carried from `29.10.0-CE-ubuntu24.04-r1`, recorded there as `RSD-docker-7fa8a566ac`)
-- Open review finding about the release notes of `29.10.0-CE-ubuntu24.04-r1`, carried to this release because nothing shows it no longer applies: 'shipped' names only one of two shipped versions and reads as shipping below the upstream pin. [`RSD-docker-204451b27c`]
+- **low** (ReadyStack package): Security report: Incomplete shipped version. [`RSD-docker-6b0201fdcc`] (carried from `29.10.0-CE-ubuntu24.04-r1`, recorded there as `RSD-docker-7fa8a566ac`)
+- Open review finding about the release notes of `29.10.0-CE-ubuntu24.04-r1`, carried to this release because nothing shows it no longer applies: 'shipped' names only one of two shipped versions and reads as shipping below the upstream pin. [`RSD-docker-e54b22b542`]
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docker:29.10.1-CE-ubuntu24.04-r4
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docker:29.10.1-CE-ubuntu24.04-r5
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.

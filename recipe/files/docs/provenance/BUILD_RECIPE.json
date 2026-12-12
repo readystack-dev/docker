@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "docker",
-  "image": "readystack/docker:29.10.1-CE-ubuntu24.04-r4",
+  "image": "readystack/docker:29.10.1-CE-ubuntu24.04-r5",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/moby/moby",
@@ -38,8 +38,8 @@
         "commit": "888c3189e9cdf34dcdb19011e1c7c34eb94b5393"
       }
     ],
-    "source_date_epoch": 1796793829,
-    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r4 was cut (2026-12-09T05:23:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch).",
+    "source_date_epoch": 1797053115,
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r5 was cut (2026-12-12T05:25:15Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch).",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1795543385
   },

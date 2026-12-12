@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:b3a72163dc44e9bc08d137b6c48b7617882b6149aa1554a97ba062d64a76fedc
-config_digest=sha256:9312500fa647beb619c4b99aaf5b42936a1f0b99dfd086c9b0e42fae537efb03
-tag=readystack/docker:29.10.1-CE-ubuntu24.04-r4
+image_manifest_digest=sha256:d597ed5e82179cff65aadbb7cf2c93704e9afcc715baaad260578a4241089cef
+config_digest=sha256:f66ec78a40597fff32de83dfd4bc94049e7ff2008bd5610b51f344beb98bcd67
+tag=readystack/docker:29.10.1-CE-ubuntu24.04-r5
 probe_port=2376
 probe_path=/
 probe_timeout=180
