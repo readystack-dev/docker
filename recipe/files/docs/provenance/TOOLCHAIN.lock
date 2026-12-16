@@ -133,7 +133,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1597,
+  "chain_id": 1640,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -179,7 +179,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -284,9 +284,9 @@
     "go_version_required": "1.26.8",
     "ref": "docker-v29.10.1",
     "repo": "https://github.com/moby/moby",
-    "source_date_epoch": 1797053115,
+    "source_date_epoch": 1797405789,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r5 was cut (2026-12-12T05:25:15Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r6 was cut (2026-12-16T07:23:09Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
   },
   "version": "29.10.1"
 }

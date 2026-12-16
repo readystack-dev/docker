@@ -60,7 +60,7 @@ RUN apt-get update && apt-get -y --download-only --no-install-recommends install
 # --- the runtime rootfs: Canonical's chisel cuts the slices strategies/docker.json runtime_base names from Ubuntu's own
 # .debs (ReadyStack's slice definitions for tini, libslirp0 and slirp4netns, chisel-slice-*.yaml, among them) -----
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \

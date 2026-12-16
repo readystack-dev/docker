@@ -11,7 +11,7 @@ set -eu
 cd "$1"
 FLOORS='
 golang.org/x/crypto v0.56.0
-golang.org/x/net v0.62.0
+golang.org/x/net v0.64.0
 google.golang.org/grpc v1.83.2
 github.com/klauspost/compress v1.20.3
 github.com/go-jose/go-jose/v4 v4.1.6
