@@ -1,4 +1,4 @@
-# Provenance — Docker (`29.10.1-CE-ubuntu24.04-r7`)
+# Provenance — Docker (`29.10.1-CE-ubuntu24.04-r8`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1797521112` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1797906142` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/docker:29.10.1-CE-ubuntu24.04-r7` — index digest `sha256:fe9f7b88bfd0b25c890c4dd6dada9bf24701d2f29765eabecd441863e33cd839` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:b06fa46953347958e005b9f01d9902e002ea95ea482699bd59c57fd7012d1da8` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/docker:29.10.1-CE-ubuntu24.04-r8` — index digest `sha256:f1a3d4eb0793777b1d6326a844d4a9a9641bcb70eafeb92185c3ae1dfed0ed2f` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:413caa4d781f39c666d5985d33fc741ac849e7f2d641a16cba31808688af5172` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docker:29.10.1-CE-ubuntu24.04-r7`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/docker:29.10.1-CE-ubuntu24.04-r8`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.trail.json`, published beside this archive and signed with the release key (`ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.trail.json.sigstore`), and readable at https://readystack.dev/products/docker/trail/29.10.1-CE-ubuntu24.04-r7.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.trail.json`, published beside this archive and signed with the release key (`ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.trail.json.sigstore`), and readable at https://readystack.dev/products/docker/trail/29.10.1-CE-ubuntu24.04-r8.
 

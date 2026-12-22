@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fdocker-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/docker) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/docker)](https://hub.docker.com/r/readystack/docker) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/docker) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fdocker-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/docker) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/docker)](https://hub.docker.com/r/readystack/docker)
 
 # Docker: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/docker:29.10.1-CE-ubuntu24.04-r7`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/docker:29.10.1-CE-ubuntu24.04-r8`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [29.10.1-CE-ubuntu24.04-r7](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r7)
-- Image: [`docker.io/readystack/docker:29.10.1-CE-ubuntu24.04-r7`](https://hub.docker.com/r/readystack/docker/tags), manifest digest `sha256:b06fa46953347958e005b9f01d9902e002ea95ea482699bd59c57fd7012d1da8`
+- Release: [29.10.1-CE-ubuntu24.04-r8](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r8)
+- Image: [`docker.io/readystack/docker:29.10.1-CE-ubuntu24.04-r8`](https://hub.docker.com/r/readystack/docker/tags), manifest digest `sha256:f1a3d4eb0793777b1d6326a844d4a9a9641bcb70eafeb92185c3ae1dfed0ed2f`
 - Product page: https://readystack.dev/products/docker
-- Source and build recipe: https://readystack.dev/products/docker/recipe
-- Build trail: https://readystack.dev/products/docker/trail/29.10.1-CE-ubuntu24.04-r7
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=docker
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A team needs a container engine on a shared build host but does n
 
 From the upstream project's own description: https://docs.docker.com/engine/, https://docs.docker.com/engine/security/rootless/, https://github.com/docker-library/docs/blob/master/docker/content.md.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-17 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 62 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`rootless`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-17; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/docker.
-
 Docker is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [29.10.1-CE-ubuntu24.04-r7 release](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r7): `ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.tar.gz` (525.3 MB), SHA-256 `645bac6395df17de45672cfe0de009765871c596a2174a17621084da10952ba7`.
+From the [29.10.1-CE-ubuntu24.04-r8 release](https://github.com/readystack-dev/docker/releases/tag/29.10.1-CE-ubuntu24.04-r8): `ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.tar.gz` (525.3 MB), SHA-256 `8df36a956a9a951b572726d45c1c0e666d40ead810b23315782663658560a85b`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.rebuild.json.sigstore ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.rebuild.json
+  --bundle ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.rebuild.json.sigstore ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.tar.gz
-cd 29.10.1-CE-ubuntu24.04-r7
+tar -xpzf ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.tar.gz
+cd 29.10.1-CE-ubuntu24.04-r8
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-docker-29.10.1-CE-ubuntu24.04-r7.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-docker-29.10.1-CE-ubuntu24.04-r8.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
