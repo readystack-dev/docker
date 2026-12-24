@@ -16,9 +16,9 @@
       "reason": "UBUNTU-CVE-2026-103111, UBUNTU-CVE-2026-86145, UBUNTU-CVE-2026-89156, UBUNTU-CVE-2026-89157, UBUNTU-CVE-2026-89158, UBUNTU-CVE-2026-89160, UBUNTU-CVE-2026-89161 (medium): libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2, found by our daily scan of 29.9.2-CE-ubuntu24.04-r3 on 2026-11-06"
     },
     {
-      "min_version": "2.39-0ubuntu8.13",
+      "min_version": "2.39-0ubuntu8.14",
       "package": "libc6",
-      "reason": "UBUNTU-CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+      "reason": "UBUNTU-CVE-2026-146837: libc6 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14. Mirrored in product-kits/docker/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     },
     {
       "min_version": "0.190-1.1ubuntu0.2",
@@ -143,7 +143,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1711,
+  "chain_id": 1727,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -294,9 +294,9 @@
     "go_version_required": "1.26.8",
     "ref": "docker-v29.10.1",
     "repo": "https://github.com/moby/moby",
-    "source_date_epoch": 1797906142,
+    "source_date_epoch": 1798104172,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r8 was cut (2026-12-22T02:22:22Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 29.10.1-CE-ubuntu24.04-r9 was cut (2026-12-24T09:22:52Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 54cd494d0b39, dated 2026-11-24T18:03:05Z (source.commit_epoch)."
   },
   "version": "29.10.1"
 }
